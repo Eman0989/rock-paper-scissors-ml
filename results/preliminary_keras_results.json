@@ -1,0 +1,15 @@
+{
+  "metric": "accuracy",
+  "lower_is_better": false,
+  "keras_score": 0.7272727489471436,
+  "sklearn_score": 0.8484848484848485,
+  "sklearn_model": "Tuned SVM",
+  "network": "CNN 16/32 filters, Dense 64, Dropout 0.3",
+  "epochs": 43,
+  "classes": [
+    "paper",
+    "rock",
+    "scissors"
+  ],
+  "status": "preliminary"
+}
