@@ -1,0 +1,12 @@
+.venv/
+.venv-cnn/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.env
+*.pyc
+
+Emaan/
+Christian/
+Lakshita/
+data/hands.csv
