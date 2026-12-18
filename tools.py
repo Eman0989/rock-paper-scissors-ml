@@ -65,6 +65,7 @@ def build_dataset():
     )
 
     output = BASE_DIR / "data" / "hands.csv"
+    output.parent.mkdir(exist_ok=True)
     data.to_csv(output, index=False)
 
     return data
