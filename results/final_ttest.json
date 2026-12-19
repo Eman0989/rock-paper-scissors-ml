@@ -1,0 +1,10 @@
+{
+  "H0": "Tuned SVM and MLP have the same mean cross-validation accuracy",
+  "model_1": "Tuned SVM",
+  "model_2": "MLP",
+  "mean_1": 0.8603448275862069,
+  "mean_2": 0.8044334975369457,
+  "t_statistic": 2.388283147244111,
+  "p_value": 0.0753080938560624,
+  "significant_at_0.05": false
+}
