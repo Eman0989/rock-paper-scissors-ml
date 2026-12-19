@@ -1,0 +1,12 @@
+{
+  "Test 1: random photos": {
+    "C": 10,
+    "gamma": "scale",
+    "kernel": "rbf"
+  },
+  "Test 2: unseen person": {
+    "C": 10,
+    "gamma": "scale",
+    "kernel": "rbf"
+  }
+}
