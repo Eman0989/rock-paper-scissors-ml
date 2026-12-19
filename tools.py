@@ -74,7 +74,14 @@ def build_dataset():
 def load_data():
     """Load the clean dataset from CSV."""
 
-    return pd.read_csv(BASE_DIR / "data" / "hands.csv")
+    data = pd.read_csv(BASE_DIR / "data" / "hands.csv")
+
+    data = data.dropna()
+    data = data.drop_duplicates()
+    data = data[data["gesture"].isin(GESTURES)]
+    data = data[data["person"].isin(PEOPLE)]
+
+    return data.reset_index(drop=True)
 
 
 if __name__ == "__main__":
