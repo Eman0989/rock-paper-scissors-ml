@@ -1,0 +1,19 @@
+{
+  "metric": "accuracy",
+  "lower_is_better": false,
+  "keras_score": 0.7917,
+  "sklearn_score": 0.875,
+  "sklearn_model": "Tuned SVM",
+  "keras_score_unseen": 0.4333,
+  "sklearn_score_unseen": 0.5167,
+  "sklearn_model_unseen": "MLP",
+  "network": "CNN 16/32 filters, Dense 64, Dropout 0.3",
+  "epochs": 56,
+  "epochs_unseen": 50,
+  "classes": [
+    "paper",
+    "rock",
+    "scissors"
+  ],
+  "unseen_person": "Lakshita"
+}
