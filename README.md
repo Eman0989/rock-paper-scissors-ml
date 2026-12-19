@@ -26,15 +26,52 @@ than traditional machine learning classifiers.
 We also expect performance on an unseen person to be lower
 than performance on randomly selected photographs.
 
-## Methodology
+## Data
 
-- Collect at least 180 original hand photographs.
-- Convert images to grayscale and resize to 32 x 32 pixels.
-- Compare DummyClassifier, Logistic Regression, SVM, MLP and CNN.
-- Apply GridSearchCV and cross-validation.
-- Perform a paired t-test.
-- Compare random-split and unseen-person experiments.
-- Develop an interactive Streamlit website.
+- **Source:** our own photos of our hands on a plain background: 191 photos (Emaan 64, Christian 67, Lakshita 60)
+- **Cleaning** (tools.py): rotation fixed, grayscale, 32 × 32 pixels, one row of 1024 pixels + gesture + person per photo; duplicates and broken files skipped. Saved as `data/hands.csv`. The original photos aren't published
+
+## Method
+
+- **Test 1, random photos:** stratified 75 / 25 split of all photos.
+- **Test 2, unseen person:** train on Emaan + Christian, test on all 60 photos of Lakshita.
+- **Models:** DummyClassifier (baseline), Logistic Regression, SVM with GridSearchCV, MLP, and a CNN in Keras (keras_part.ipynb). Metric: accuracy.
+
+## Results
+
+| Model | Test 1: random photos | Test 2: unseen person |
+|-------|----------------------:|----------------------:|
+| DummyClassifier (baseline) | 35.4% | 33.3% |
+| Logistic Regression | 83.3% | 38.3% |
+| Tuned SVM | **87.5%** | 41.7% |
+| MLP | 81.2% | **51.7%** |
+| CNN (Keras) | 79.2% | 43.3% |
+
+- **Test 2 is much worse:** the best model drops from 87.5% to 51.7%, so our second hypothesis is supported. The MLP called 48 of Lakshita's 60 photos "scissors".
+- **CNN:** it did not beat the best scikit-learn model on either test. Its score also changes with its random start, so one run cannot show which model is better on the new person. Our first hypothesis is not supported.
+- **Paired t-test** on the 5 cross-validation scores of the two best models (SVM 86.0%, MLP 80.4%): H₀ = both have the same mean accuracy; p = 0.075 > 0.05, so we cannot say the SVM is really better than the MLP.
+
+## Is our result real?
+
+![Average hand per person and gesture](results/average_hands_by_person.png)
+
+- **Why test 2 fails:** each of us held the hand differently. Emaan's hand points diagonally up, Christian's straight up, Lakshita's comes in from the right and lies horizontally. Lakshita's photos are also brighter overall. Our models compare pixels at fixed positions, so they learned how Emaan and Christian hold their hands, not the gesture.
+- **Limitations:** only 3 people (test 2 is one person); no shared rules for taking the photos; the models score 99–100% on their training photos (overfitting); the t-test has only 5 folds.
+- **What surprised us:** how big the drop was, and that the CNN did not help.
+- **What the AI got wrong:** it concluded from one CNN run that the CNN was worse on the new person; on another computer the same notebook gave 55% instead of 43.3%. It also saved epochs in the wrong format; we noticed by comparing with the professor's template.
+- **With more time:** shared photo rules, more people, each person as the unseen person once, and rotated or flipped copies of the photos.
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+python tools.py          # photos -> data/hands.csv (needs the photo folders)
+python analysis.py       # charts
+python experiments.py    # both tests, all models, t-test
+streamlit run app.py     # website
+```
+
+keras_part.ipynb needs TensorFlow (not in requirements.txt) and models.py and evaluation.py are our first experiments with two people.
 
 ## Planned Responsibilities
 
@@ -43,12 +80,4 @@ than performance on randomly selected photographs.
 | Emaan | Machine learning, CNN, model evaluation and current data preprocessing |
 | Christian | Data collection, Streamlit website and deployment |
 | Lakshita | Data collection, data verification and statistical analysis support |
-
-## Current Status
-
-Initial preprocessing and exploratory experiments have been
-completed using photographs from Emaan and Christian.
-
-The README was added after preliminary experiments began.
-The final unseen-person experiment is still pending.
 
