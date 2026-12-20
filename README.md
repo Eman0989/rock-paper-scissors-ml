@@ -5,6 +5,8 @@
 Final project — Introduction to Python and Machine Learning
 Kozminski University
 
+**Website:** https://rps-hand-gesture-ml.streamlit.app
+
 ## Team
 
 - Emaan Javaid
@@ -73,11 +75,11 @@ streamlit run app.py     # website
 
 keras_part.ipynb needs TensorFlow (not in requirements.txt) and models.py and evaluation.py are our first experiments with two people.
 
-## Planned Responsibilities
+## Responsibilities
 
-| Member | Responsibilities |
-|--------|------------------|
-| Emaan | Machine learning, CNN, model evaluation and current data preprocessing |
-| Christian | Data collection, Streamlit website and deployment |
-| Lakshita | Data collection, data verification and statistical analysis support |
+| Member | Who did what |
+|--------|--------------|
+| Emaan | preprocessing, charts, first models, GridSearchCV, first CNN |
+| Christian | photos, Streamlit website and deployment |
+| Lakshita | photos, completed dataset, unseen-person experiment, CNN on both tests, t-test and results |
 
